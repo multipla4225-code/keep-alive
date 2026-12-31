@@ -12,8 +12,13 @@ jobs:
       - name: Wake up and Trigger n8n
         run: |
           python3 -c "
-          import urllib.request
+          import urllib.request, time
           host = 'n8n-kult' + '.onrender.com'
-          urllib.request.urlopen('https://' + host + '/', timeout=60)
+          for _ in range(3):
+              try:
+                  urllib.request.urlopen('https://' + host + '/', timeout=60)
+                  break
+              except Exception:
+                  time.sleep(10)
           urllib.request.urlopen('https://' + host + '/webhook/kult-ping', timeout=60)
           "
